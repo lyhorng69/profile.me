@@ -767,6 +767,46 @@
   .reveal-stagger.visible > *:nth-child(6) { animation-delay: 0.55s; }
   .reveal-stagger.visible > *:nth-child(7) { animation-delay: 0.65s; }
 
+  /* Icons: Lucide, ISC License, https://lucide.dev/license */
+  .icon {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @keyframes icon-draw {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  }
+  @keyframes icon-ring {
+    0%, 100% { transform: rotate(0); }
+    20%, 60% { transform: rotate(-14deg); }
+    40%, 80% { transform: rotate(14deg); }
+  }
+  @keyframes icon-drop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+  }
+  @media (hover: hover) {
+    .service-card:hover .icon > *,
+    .process-step:hover .icon > *,
+    .stack-category:hover .icon > *,
+    .project:hover .project-domain .icon > * {
+      animation: icon-draw 0.8s var(--ease-out);
+    }
+  }
+  /* No hover on touch: draw once as the section scrolls in */
+  @media (hover: none) {
+    .reveal-stagger.visible .icon > *,
+    .project.visible .project-domain .icon > * {
+      animation: icon-draw 1s 0.4s var(--ease-out) backwards;
+    }
+  }
+
   /* === SERVICES === */
   .services-grid {
     display: grid;
@@ -801,8 +841,17 @@
     font-size: 0.75rem;
     color: var(--text-muted);
     margin-bottom: 1.5rem;
-    display: block;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
+  .service-card .icon {
+    width: 28px;
+    height: 28px;
+    color: var(--accent);
+    transition: transform 0.4s var(--ease-spring);
+  }
+  .service-card:hover .icon { transform: scale(1.12) rotate(-4deg); }
   .service-card h3 {
     font-family: var(--serif);
     font-size: 1.5rem;
@@ -895,6 +944,14 @@
     margin-bottom: 1.5rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .project-domain .icon,
+  .stack-category .icon {
+    width: 16px;
+    height: 16px;
   }
   .project p {
     color: var(--text-dim);
@@ -966,6 +1023,9 @@
     letter-spacing: 0.1em;
     padding-bottom: 0.75rem;
     border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
   .stack-list {
     list-style: none;
@@ -1012,6 +1072,16 @@
   }
   .process-step:hover { background: var(--bg-soft); }
   .process-step:last-child { border-right: none; }
+  .process-step .icon {
+    position: absolute;
+    top: 2.5rem;
+    right: 2rem;
+    width: 24px;
+    height: 24px;
+    color: var(--text-muted);
+    transition: color 0.3s;
+  }
+  .process-step:hover .icon { color: var(--accent); }
   .process-step .step-num {
     font-family: var(--serif);
     font-style: italic;
@@ -1111,7 +1181,6 @@
     font-size: clamp(1.25rem, 3vw, 2.2rem);
     color: var(--accent);
     text-decoration: none;
-    margin-top: 1rem;
     border-bottom: 2px solid transparent;
     transition: border-color 0.3s, transform 0.3s;
     word-break: break-word;
@@ -1119,6 +1188,47 @@
   .contact-email:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
+  }
+  .contact-email-row {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .copy-email {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid var(--line-bright);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s var(--ease-out);
+  }
+  .copy-email:hover { border-color: var(--accent); }
+  .copy-email:active { transform: scale(0.92); }
+  .copy-email span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transition: opacity 0.2s, transform 0.3s var(--ease-spring);
+  }
+  .copy-email .icon { width: 18px; height: 18px; }
+  .copy-email .copy-done,
+  .copy-email.copied .copy-idle { opacity: 0; transform: scale(0.5); }
+  .copy-email.copied .copy-done { opacity: 1; transform: none; }
+  .copy-email.copied .copy-done .icon > * { animation: icon-draw 0.4s var(--ease-out); }
+  .copy-status {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.25rem);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    white-space: nowrap;
   }
   .contact-meta {
     margin-top: 2rem;
@@ -1130,6 +1240,18 @@
     gap: 2rem;
     flex-wrap: wrap;
   }
+  .contact-meta span,
+  .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .contact .icon { color: var(--accent); }
+  .contact-meta span:has(a:hover) .icon,
+  .contact-meta span:has(a:focus-visible) .icon { animation: icon-ring 0.6s ease-in-out; }
+  .contact-links a:hover .icon,
+  .contact-links a:focus-visible .icon { animation: icon-drop 0.6s ease-in-out; }
   .contact-meta a {
     color: inherit;
     text-decoration: none;
@@ -1268,6 +1390,7 @@
       border-bottom: 1px solid var(--line);
       padding: 2rem 1.5rem;
     }
+    .process-step .icon { top: 2rem; right: 1.5rem; }
     .process-step:last-child { border-bottom: none; }
     .stack-grid {
       grid-template-columns: repeat(2, 1fr);
@@ -1278,7 +1401,6 @@
       gap: 0.5rem;
       flex-direction: column;
     }
-    .contact-meta span:nth-child(even) { display: none; }
     .contact-links { gap: 1.25rem; }
     footer .container {
       flex-direction: column;
@@ -1440,7 +1562,7 @@
     <div class="services-grid reveal-stagger">
 
       <div class="service-card">
-        <span class="num">/ 01</span>
+        <span class="num"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5" pathLength="1"/><path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16" pathLength="1"/><path d="M2 21h13" pathLength="1"/><path d="M3 7h11" pathLength="1"/><path d="m9 11-2 3h3l-2 3" pathLength="1"/></svg>/ 01</span>
         <h3>EV Charging Platforms</h3>
         <p>OCPP-compliant CSMS, OCPI roaming integrations, real-time session orchestration, and driver-facing mobile apps. From greenfield builds to audits of existing systems.</p>
         <div class="service-tags">
@@ -1452,7 +1574,7 @@
       </div>
 
       <div class="service-card">
-        <span class="num">/ 02</span>
+        <span class="num"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 16H8" pathLength="1"/><path d="M14 8H8" pathLength="1"/><path d="M16 12H8" pathLength="1"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" pathLength="1"/></svg>/ 02</span>
         <h3>Utility Billing Systems</h3>
         <p>End-to-end billing engines for electric distribution: metering integration, tariff structures, invoice generation, debt management, and reconciliation with regulatory systems.</p>
         <div class="service-tags">
@@ -1463,7 +1585,7 @@
       </div>
 
       <div class="service-card">
-        <span class="num">/ 03</span>
+        <span class="num"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" pathLength="1"/><rect width="5" height="5" x="16" y="3" rx="1" pathLength="1"/><rect width="5" height="5" x="3" y="16" rx="1" pathLength="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3" pathLength="1"/><path d="M21 21v.01" pathLength="1"/><path d="M12 7v3a2 2 0 0 1-2 2H7" pathLength="1"/><path d="M3 12h.01" pathLength="1"/><path d="M12 3h.01" pathLength="1"/><path d="M12 16v.01" pathLength="1"/><path d="M16 12h1" pathLength="1"/><path d="M21 12v.01" pathLength="1"/><path d="M12 21v-1" pathLength="1"/></svg>/ 03</span>
         <h3>Payment Integration</h3>
         <p>Multi-PSP integrations, KHQR, bank Open APIs, fee engines, and PCI-aware transaction flows. Built for high-volume environments with proper reconciliation.</p>
         <div class="service-tags">
@@ -1475,7 +1597,7 @@
       </div>
 
       <div class="service-card">
-        <span class="num">/ 04</span>
+        <span class="num"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" pathLength="1"/><path d="M20 2v4" pathLength="1"/><path d="M22 4h-4" pathLength="1"/><circle cx="4" cy="20" r="2" pathLength="1"/></svg>/ 04</span>
         <h3>AI & Prompt Engineering</h3>
         <p>LLM integrations, prompt engineering, RAG pipelines, and AI-powered features inside production backends. From OpenAI/Anthropic API integration to custom agent workflows.</p>
         <div class="service-tags">
@@ -1487,7 +1609,7 @@
       </div>
 
       <div class="service-card">
-        <span class="num">/ 05</span>
+        <span class="num"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" pathLength="1"/><rect x="2" y="16" width="6" height="6" rx="1" pathLength="1"/><rect x="9" y="2" width="6" height="6" rx="1" pathLength="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" pathLength="1"/><path d="M12 12V8" pathLength="1"/></svg>/ 05</span>
         <h3>Backend Architecture</h3>
         <p>Microservices on Kubernetes, system modernization, and architecture reviews. For teams that need a second opinion before scaling — or a senior engineer to lead the rebuild.</p>
         <div class="service-tags">
@@ -1498,7 +1620,7 @@
       </div>
 
       <div class="service-card">
-        <span class="num">/ 06</span>
+        <span class="num"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" pathLength="1"/><path d="M12 18h.01" pathLength="1"/></svg>/ 06</span>
         <h3>Mobile Development</h3>
         <p>Cross-platform mobile apps with React Native (Expo). Driver apps, fintech apps, customer-facing utility apps. Full-cycle from architecture to App Store / Play Store deployment.</p>
         <div class="service-tags">
@@ -1528,7 +1650,7 @@
         <span>Senior Backend Engineer<br>OONE Power Technology<br>Jan 2024 – Present</span>
       </div>
       <div>
-        <div class="project-domain">EV Charging · Mobility</div>
+        <div class="project-domain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5" pathLength="1"/><path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16" pathLength="1"/><path d="M2 21h13" pathLength="1"/><path d="M3 7h11" pathLength="1"/><path d="m9 11-2 3h3l-2 3" pathLength="1"/></svg>EV Charging · Mobility</div>
         <h3>Nationwide EV Charging Platform</h3>
         <p>End-to-end delivery of a production EV charging ecosystem spanning the country. Built the OCPP-compliant Central System, OCPI hub integration for roaming, the microservices backend on Kubernetes, and the consumer mobile app for drivers.</p>
         <ul class="project-highlights">
@@ -1559,7 +1681,7 @@
         <span>Senior Software Engineer<br>OONE Power Technology<br>Dec 2020 – Feb 2025</span>
       </div>
       <div>
-        <div class="project-domain">Fintech · Payments</div>
+        <div class="project-domain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" pathLength="1"/><rect width="5" height="5" x="16" y="3" rx="1" pathLength="1"/><rect width="5" height="5" x="3" y="16" rx="1" pathLength="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3" pathLength="1"/><path d="M21 21v.01" pathLength="1"/><path d="M12 7v3a2 2 0 0 1-2 2H7" pathLength="1"/><path d="M3 12h.01" pathLength="1"/><path d="M12 3h.01" pathLength="1"/><path d="M12 16v.01" pathLength="1"/><path d="M16 12h1" pathLength="1"/><path d="M21 12v.01" pathLength="1"/><path d="M12 21v-1" pathLength="1"/></svg>Fintech · Payments</div>
         <h3>Payment Gateway with Open API & KHQR</h3>
         <p>Engineered an Open API for bank integration and KHQR support for bill payments, then designed the fee management and transaction handling modules. Multi-biller integration with automated reconciliation across partner systems.</p>
         <ul class="project-highlights">
@@ -1585,7 +1707,7 @@
         <span>Freelance · Backend<br>Oct 2021 – Mar 2022</span>
       </div>
       <div>
-        <div class="project-domain">Freelance · Property · Billing</div>
+        <div class="project-domain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 12h4" pathLength="1"/><path d="M10 8h4" pathLength="1"/><path d="M14 21v-3a2 2 0 0 0-4 0v3" pathLength="1"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" pathLength="1"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" pathLength="1"/></svg>Freelance · Property · Billing</div>
         <h3>Property Billing System</h3>
         <p>Backend development for a property billing platform spanning multiple billing dimensions — tenants, properties, charges, and recurring billing cycles. Designed configurable charge and pricing rules to support varied billing structures across different property types.</p>
         <ul class="project-highlights">
@@ -1609,7 +1731,7 @@
         <span>Freelance · Frontend<br>Dec 2020 – Apr 2021</span>
       </div>
       <div>
-        <div class="project-domain">Freelance · Retail · Inventory</div>
+        <div class="project-domain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" pathLength="1"/><path d="M12 22V12" pathLength="1"/><polyline points="3.29 7 12 12 20.71 7" pathLength="1"/><path d="m7.5 4.27 9 5.15" pathLength="1"/></svg>Freelance · Retail · Inventory</div>
         <h3>Sales & Stock Management System</h3>
         <p>Frontend development for a complete sales and inventory platform covering products, customers, sales, purchases, and stock control. Built reusable component patterns and form workflows for transaction-heavy retail operations.</p>
         <ul class="project-highlights">
@@ -1632,7 +1754,7 @@
         <span>Software Developer<br>OONE Power Technology<br>May 2019 – Dec 2020</span>
       </div>
       <div>
-        <div class="project-domain">Utility · Energy</div>
+        <div class="project-domain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" pathLength="1"/></svg>Utility · Energy</div>
         <h3>Billing System for Electricité du Cambodge (EDC)</h3>
         <p>Delivered core billing modules for the national electricity utility — customer management, meter reading, billing, and offline payment processing — plus, with my team, the citizen-facing public request service for connection requests and complaints.</p>
         <ul class="project-highlights">
@@ -1666,7 +1788,7 @@
 
     <div class="stack-grid reveal-stagger">
       <div class="stack-category">
-        <h3>Languages</h3>
+        <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" pathLength="1"/><path d="m6 8-4 4 4 4" pathLength="1"/><path d="m14.5 4-5 16" pathLength="1"/></svg>Languages</h3>
         <ul class="stack-list">
           <li>JavaScript</li>
           <li>TypeScript</li>
@@ -1675,7 +1797,7 @@
         </ul>
       </div>
       <div class="stack-category">
-        <h3>Frameworks</h3>
+        <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" pathLength="1"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" pathLength="1"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" pathLength="1"/></svg>Frameworks</h3>
         <ul class="stack-list">
           <li>Node.js</li>
           <li>NestJS</li>
@@ -1685,7 +1807,7 @@
         </ul>
       </div>
       <div class="stack-category">
-        <h3>Data & Messaging</h3>
+        <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" pathLength="1"/><path d="M3 5v14a9 3 0 0 0 18 0V5" pathLength="1"/><path d="M3 12a9 3 0 0 0 18 0" pathLength="1"/></svg>Data & Messaging</h3>
         <ul class="stack-list">
           <li>PostgreSQL</li>
           <li>SQL Server</li>
@@ -1695,7 +1817,7 @@
         </ul>
       </div>
       <div class="stack-category">
-        <h3>Protocols & Real-time</h3>
+        <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" pathLength="1"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134" pathLength="1"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134" pathLength="1"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478" pathLength="1"/><circle cx="12" cy="12" r="2" pathLength="1"/></svg>Protocols & Real-time</h3>
         <ul class="stack-list">
           <li>OCPP 1.6 / 2.0.1</li>
           <li>OCPI 2.2</li>
@@ -1704,7 +1826,7 @@
         </ul>
       </div>
       <div class="stack-category">
-        <h3>AI & LLMs</h3>
+        <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" pathLength="1"/><path d="M20 2v4" pathLength="1"/><path d="M22 4h-4" pathLength="1"/><circle cx="4" cy="20" r="2" pathLength="1"/></svg>AI & LLMs</h3>
         <ul class="stack-list">
           <li>OpenAI API</li>
           <li>Claude API</li>
@@ -1713,7 +1835,7 @@
         </ul>
       </div>
       <div class="stack-category">
-        <h3>Infrastructure</h3>
+        <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" pathLength="1"/><path d="M10 21.9V14L2.1 9.1" pathLength="1"/><path d="m10 14 11.9-6.9" pathLength="1"/><path d="M14 19.8v-8.1" pathLength="1"/><path d="M18 17.5V9.4" pathLength="1"/></svg>Infrastructure</h3>
         <ul class="stack-list">
           <li>Docker</li>
           <li>Kubernetes</li>
@@ -1722,7 +1844,7 @@
         </ul>
       </div>
       <div class="stack-category">
-        <h3>Mobile & Frontend</h3>
+        <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" pathLength="1"/><path d="M12 18h.01" pathLength="1"/></svg>Mobile & Frontend</h3>
         <ul class="stack-list">
           <li>React Native</li>
           <li>Expo</li>
@@ -1746,21 +1868,25 @@
 
     <div class="process reveal-stagger">
       <div class="process-step">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" pathLength="1"/></svg>
         <div class="step-num">i</div>
         <h3>Discovery</h3>
         <p>A free 30–60 minute call to understand your goals, constraints, and the actual problem you need solved. No sales pitch — just whether we’re a fit.</p>
       </div>
       <div class="process-step">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" pathLength="1"/><path d="M14 2v5a1 1 0 0 0 1 1h5" pathLength="1"/><path d="M10 9H8" pathLength="1"/><path d="M16 13H8" pathLength="1"/><path d="M16 17H8" pathLength="1"/></svg>
         <div class="step-num">ii</div>
         <h3>Proposal</h3>
         <p>A written proposal with clear scope, deliverables, milestones, timeline, and fixed price. You sign off before any code is written.</p>
       </div>
       <div class="process-step">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" pathLength="1"/><path d="m18 15 4-4" pathLength="1"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" pathLength="1"/></svg>
         <div class="step-num">iii</div>
         <h3>Build</h3>
         <p>Weekly progress updates. Working code at every milestone. Direct access to me — no account managers, no relay phone-tag.</p>
       </div>
       <div class="process-step">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22V12" pathLength="1"/><path d="m16 17 2 2 4-4" pathLength="1"/><path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" pathLength="1"/><path d="M3.29 7 12 12l8.71-5" pathLength="1"/><path d="m7.5 4.27 8.997 5.148" pathLength="1"/></svg>
         <div class="step-num">iv</div>
         <h3>Handover</h3>
         <p>Documentation, deployment, and knowledge transfer to your team. Optional follow-up support window included.</p>
@@ -1810,20 +1936,24 @@
     <p style="color: var(--text-dim); max-width: 580px; margin: 0 auto 2rem;">
       If you’re building or scaling an EV charging platform, utility billing system, payment integration, or AI-powered backend — and need someone who’s actually shipped production systems — I’d love to hear about it.
     </p>
-    <a href="mailto:lyhorng2.pov@gmail.com" class="contact-email">lyhorng2.pov@gmail.com</a>
+    <div class="contact-email-row">
+      <a href="mailto:lyhorng2.pov@gmail.com" class="contact-email" id="contactEmail">lyhorng2.pov@gmail.com</a>
+      <button type="button" class="copy-email" id="copyEmail" aria-label="Copy email address">
+        <span class="copy-idle"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" pathLength="1"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" pathLength="1"/></svg></span>
+        <span class="copy-done"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      </button>
+      <span class="copy-status" id="copyStatus" role="status"></span>
+    </div>
     <div class="contact-meta">
-      <span><a href="tel:+85585736667">+855&nbsp;85&nbsp;73&nbsp;66&nbsp;67</a></span>
-      <span>·</span>
-      <span>Phnom Penh, Cambodia (UTC+7)</span>
-      <span>·</span>
-      <span>Working remotely worldwide</span>
-      <span>·</span>
-      <span>English &amp; Khmer</span>
+      <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" pathLength="1"/></svg><a href="tel:+85585736667">+855&nbsp;85&nbsp;73&nbsp;66&nbsp;67</a></span>
+      <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" pathLength="1"/><circle cx="12" cy="10" r="3" pathLength="1"/></svg>Phnom Penh, Cambodia (UTC+7)</span>
+      <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" pathLength="1"/><path d="M2 12h20" pathLength="1"/></svg>Working remotely worldwide</span>
+      <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 8 6 6" pathLength="1"/><path d="m4 14 6-6 2-3" pathLength="1"/><path d="M2 5h12" pathLength="1"/><path d="M7 2h1" pathLength="1"/><path d="m22 22-5-10-5 10" pathLength="1"/><path d="M14 18h6" pathLength="1"/></svg>English &amp; Khmer</span>
     </div>
     <div class="contact-links">
       <a href="https://github.com/lyhorng69" target="_blank" rel="me noopener">github.com/lyhorng69</a>
       <a href="https://www.linkedin.com/in/lyhorng-p-429658154/" target="_blank" rel="me noopener">LinkedIn</a>
-      <a href="assets/POV-Lyhorng-CV.pdf">Download CV (PDF)</a>
+      <a href="assets/POV-Lyhorng-CV.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3" pathLength="1"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" pathLength="1"/><path d="m7 10 5 5 5-5" pathLength="1"/></svg>Download CV (PDF)</a>
     </div>
   </div>
 </section>
@@ -2040,6 +2170,31 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobileMenu.classList.contains('active')) closeMenu();
   });
+
+  // === Copy email ===
+  (function copyEmail() {
+    const button = document.getElementById('copyEmail');
+    const email = document.getElementById('contactEmail');
+    const status = document.getElementById('copyStatus');
+    let resetTimer;
+
+    button.addEventListener('click', async () => {
+      clearTimeout(resetTimer);
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+        button.classList.add('copied');
+        status.textContent = 'Copied';
+      } catch (e) {
+        // Clipboard blocked: select the address so it can be copied by hand
+        window.getSelection().selectAllChildren(email);
+        status.textContent = 'Selected, copy manually';
+      }
+      resetTimer = setTimeout(() => {
+        button.classList.remove('copied');
+        status.textContent = '';
+      }, 2500);
+    });
+  })();
 
   // === Reveal-on-scroll ===
   const revealObserver = new IntersectionObserver((entries) => {
