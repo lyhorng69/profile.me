@@ -102,6 +102,7 @@
   }
   .summary { color: var(--dim); margin-bottom: 4.5mm; font-size: 10px; }
 
+  .job + h2 { margin-top: 1.5mm; }
   .job { margin-bottom: 3.6mm; page-break-inside: avoid; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   h3 { font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 13px; letter-spacing: -0.01em; }
@@ -129,7 +130,7 @@
       <div class="side-item"><b>+855 85 73 66 67</b></div>
       <div class="side-item"><b><a href="mailto:lyhorng2.pov@gmail.com">lyhorng2.pov@gmail.com</a></b></div>
       <div class="side-item"><b><a href="https://github.com/lyhorng69">github.com/lyhorng69</a></b></div>
-      <div class="side-item"><b><a href="https://www.linkedin.com/in/pov-lyhorng-429658154">linkedin.com/in/pov-lyhorng-429658154</a></b></div>
+      <div class="side-item"><b><a href="https://www.linkedin.com/in/lyhorng-p-429658154/">linkedin.com/in/lyhorng-p-429658154</a></b></div>
       <div class="side-item"><b><a href="https://lyhorng69.github.io/profile.me/">lyhorng69.github.io/profile.me</a></b></div>
     </div>
 
@@ -147,7 +148,7 @@
 
     <div class="side-block">
       <h2>Education</h2>
-      <div class="edu"><b>M.Sc. Information Technology</b>Norton University · expected Dec 2026</div>
+      <div class="edu"><b>M.Sc. Information Technology</b>Norton University · 2023 – present</div>
       <div class="edu"><b>B.Sc. Computer Science</b>Norton University · 2014 – 2018</div>
     </div>
 
@@ -165,30 +166,56 @@
     </header>
 
     <h2>Summary</h2>
-    <p class="summary">Backend engineer shipping production systems for the energy and EV mobility sectors since 2019: OCPP/OCPI-compliant charging platforms, utility billing engines, multi-PSP payment integrations, and event-driven microservices on Kubernetes. Cross-platform mobile with React Native. Freelance, project-based engagements with fixed scope and price.</p>
+    <p class="summary">Backend engineer shipping production systems for the energy and EV mobility sectors since 2019: OCPP/OCPI-compliant charging platforms, utility billing engines, multi-PSP payment integrations, and event-driven microservices on Kubernetes. Cross-platform mobile with React Native. Currently leading the EV charging platform at OONE Power Technology; open to freelance and consulting engagements with fixed scope and price.</p>
 
-    <h2>Selected engagements</h2>
+    <h2>Experience</h2>
 
     <div class="job">
-      <div class="job-head"><h3>Nationwide EV Charging Platform</h3><div class="where">2024</div></div>
-      <div class="org">Senior Software Engineer · OONE Power Technology</div>
+      <div class="job-head"><h3>Technical Consultant</h3><div class="where">Oct 2026 – Present</div></div>
+      <div class="org">National Center for Parasitology, Entomology and Malaria Control (CNM) · Phnom Penh</div>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Senior Backend Engineer</h3><div class="where">Feb 2025 – Present</div></div>
+      <div class="org">OONE Power Technology · Nationwide EV Charging Platform (since Jan 2024)</div>
       <ul>
         <li>Built the OCPP 1.6 / 2.0.1 central system (CSMS) handling concurrent charging sessions over WebSockets, plus OCPI 2.2 hub integration for cross-network roaming.</li>
         <li>Designed event-driven microservices on Kubernetes (RabbitMQ) decoupling telemetry, session lifecycle, and billing.</li>
         <li>Delivered the React Native (Expo) driver app: station discovery, live sessions, payments, history.</li>
+        <li>Led integration of AI features using the OpenAI and Claude APIs, with prompt engineering and RAG pipelines.</li>
       </ul>
       <div class="tech">Node.js · NestJS · Next.js · PostgreSQL · MongoDB · Redis · RabbitMQ · Kubernetes · React Native</div>
     </div>
 
     <div class="job">
-      <div class="job-head"><h3>Payment Gateway with Open API &amp; KHQR</h3><div class="where">2022</div></div>
-      <div class="org">Senior Software Engineer · OONE Power Technology</div>
+      <div class="job-head"><h3>Senior Software Engineer</h3><div class="where">Dec 2020 – Feb 2025</div></div>
+      <div class="org">OONE Power Technology · Payment Gateway with Open API &amp; KHQR</div>
       <ul>
         <li>Engineered a bank-facing Open API (REST and SOAP) and KHQR integration for bill payments across multiple billers.</li>
         <li>Designed the fee engine with configurable rules per biller and channel, with event-driven transaction processing and automated reconciliation.</li>
       </ul>
       <div class="tech">ASP.NET Core · PostgreSQL · Redis · RabbitMQ · SOAP · Docker</div>
     </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Software Developer</h3><div class="where">May 2019 – Dec 2020</div></div>
+      <div class="org">OONE Power Technology · Billing System for Electricité du Cambodge (EDC)</div>
+      <ul>
+        <li>Delivered core billing modules for the national electricity utility: customer management, meter reading, invoice generation, offline payment processing.</li>
+        <li>Built the citizen-facing public request portal with my team (connection requests, complaints), integrated with the backend ERP.</li>
+      </ul>
+      <div class="tech">ASP.NET Core · SQL Server · Redis · WinForms · Crystal Reports</div>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Software Supporter</h3><div class="where">Oct 2017 – May 2019</div></div>
+      <div class="org">E-Power CCL Co., Ltd</div>
+      <ul>
+        <li>Technical support for software installation, configuration, and rollout of new releases for utility-sector customers.</li>
+      </ul>
+    </div>
+
+    <h2>Freelance projects</h2>
 
     <div class="job">
       <div class="job-head"><h3>Property Billing System</h3><div class="where">Oct 2021 – Mar 2022</div></div>
@@ -209,25 +236,7 @@
       <div class="tech">Angular · Ant Design · LESS</div>
     </div>
 
-    <div class="job">
-      <div class="job-head"><h3>Billing System for Electricité du Cambodge (EDC)</h3><div class="where">May 2019 – Dec 2020</div></div>
-      <div class="org">Software Developer · OONE Power Technology</div>
-      <ul>
-        <li>Delivered core billing modules for the national electricity utility: customer management, meter reading, invoice generation, offline payment processing.</li>
-        <li>Built the citizen-facing public request portal (connection requests, complaints) integrated with the backend ERP.</li>
-      </ul>
-      <div class="tech">ASP.NET Core · SQL Server · Redis · WinForms · Crystal Reports</div>
-    </div>
-
-    <div class="job">
-      <div class="job-head"><h3>Early career — Software Supporter</h3><div class="where">Oct 2017 – May 2019</div></div>
-      <div class="org">E-Power CCL Co., Ltd</div>
-      <ul>
-        <li>Technical support for software installation, configuration, and rollout of new releases for utility-sector customers.</li>
-      </ul>
-    </div>
-
-    <div class="foot">Selected work shown — full engagement history, references, and project metrics available on request</div>
+    <div class="foot">Selected work shown — full engagement history and references available on request</div>
   </main>
 
 </div>
