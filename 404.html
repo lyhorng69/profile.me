@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Page not found — POV Lyhorng</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2300d4aa'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>
+  (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){/* storage blocked: system theme applies */}})();
+</script>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-soft: #11111a;
+    --line: #1f1f2e;
+    --line-bright: #2a2a3d;
+    --text: #e8e8ed;
+    --text-dim: #9999a8;
+    --text-muted: #82829a;
+    --accent: #00d4aa;
+    --accent-glow: rgba(0, 212, 170, 0.15);
+    --serif: 'IBM Plex Serif', Georgia, serif;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f8f8fc;
+      --bg-soft: #eeeef6;
+      --line: #d4d4e0;
+      --line-bright: #b8b8c8;
+      --text: #1a1a2e;
+      --text-dim: #4a4a60;
+      --text-muted: #62627a;
+      --accent: #00735e;
+      --accent-glow: rgba(0, 122, 100, 0.12);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f8f8fc;
+    --bg-soft: #eeeef6;
+    --line: #d4d4e0;
+    --line-bright: #b8b8c8;
+    --text: #1a1a2e;
+    --text-dim: #4a4a60;
+    --text-muted: #62627a;
+    --accent: #00735e;
+    --accent-glow: rgba(0, 122, 100, 0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--sans);
+    background: radial-gradient(ellipse 60% 40% at 50% 45%, var(--accent-glow) 0%, transparent 70%) var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.25rem;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Icon: Lucide, ISC License, https://lucide.dev/license */
+  .icon {
+    width: 56px; height: 56px; margin-bottom: 1.5rem; color: var(--accent);
+    fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round;
+  }
+  @keyframes icon-draw {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .icon > * { animation: icon-draw 1.2s var(--ease-out); }
+  }
+  .code { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); letter-spacing: 0.05em; }
+  h1 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.1; letter-spacing: -0.02em; margin: 0.75rem 0 1rem;
+  }
+  p { color: var(--text-dim); max-width: 460px; margin: 0 auto 2rem; }
+  .links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .links a {
+    font-family: var(--mono); font-size: 0.85rem; font-weight: 500; text-decoration: none;
+    padding: 0.9rem 1.4rem; border-radius: 4px; border: 1px solid var(--line-bright); color: var(--text);
+    transition: transform 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .links a:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+  .links a.primary, .links a.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m19 5 3-3" pathLength="1"/><path d="m2 22 3-3" pathLength="1"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" pathLength="1"/><path d="M7.5 13.5 10 11" pathLength="1"/><path d="M10.5 16.5 13 14" pathLength="1"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z" pathLength="1"/></svg>
+  <div class="code">404 / NOT FOUND</div>
+  <h1>This page isn’t connected.</h1>
+  <p>The link may be old or mistyped. Everything else is still online.</p>
+  <!-- Absolute paths: GitHub Pages serves this file at any missing URL depth -->
+  <div class="links">
+    <a class="primary" href="/profile.me/">Go to homepage</a>
+    <a href="/profile.me/#work">See selected work</a>
+  </div>
+</main>
+</body>
+</html>
